@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ — drive9</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <meta name="description" content="Frequently asked questions about drive9 durability, setup, agent requirements, security, and operating boundaries.">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="page secondary-page faq-page">
+        <header class="topbar">
+            <a class="brand" href="/" aria-label="drive9 home">drive9</a>
+        </header>
+
+        <article class="secondary-content faq-content">
+            <p class="faq-kicker">FAQ</p>
+            <h1>Frequently asked questions.</h1>
+
+            <p class="secondary-intro faq-intro">
+                Core questions about durability, setup, security, and operating boundaries.
+            </p>
+
+            <div class="faq-list">
+                <section class="faq-item">
+                    <p class="faq-number">01</p>
+                    <div class="faq-copy">
+                        <h2>What is drive9?</h2>
+                        <p>
+                            drive9 is a persistent filesystem for AI agents. It gives agents a durable workspace for files that survive across sessions and repeated runs.
+                        </p>
+                    </div>
+                </section>
+
+                <section class="faq-item">
+                    <p class="faq-number">02</p>
+                    <div class="faq-copy">
+                        <h2>What makes drive9 different?</h2>
+                        <p>
+                            drive9 gives agents a local folder that outlives the sandbox. File operations stay familiar, while persistence is backed by tenant-isolated, durable S3-compatible object storage with configurable encryption policies.
+                        </p>
+                    </div>
+                </section>
+
+                <section class="faq-item">
+                    <p class="faq-number">03</p>
+                    <div class="faq-copy">
+                        <h2>How do I get started?</h2>
+                        <p>
+                            Give your agent the instruction from the homepage: read <a href="https://drive9.ai/skill.md">https://drive9.ai/skill.md</a> and install drive9 for itself. If you want to set it up manually, run <code>curl -fsSL https://drive9.ai/install.sh | sh</code>.
+                        </p>
+                    </div>
+                </section>
+
+                <section class="faq-item">
+                    <p class="faq-number">04</p>
+                    <div class="faq-copy">
+                        <h2>What does an agent need to use drive9?</h2>
+                        <p>
+                            An agent needs the ability to read the skill file, run shell commands during setup, and use the workspace credentials you provide.
+                        </p>
+                    </div>
+                </section>
+
+                <section class="faq-item">
+                    <p class="faq-number">05</p>
+                    <div class="faq-copy">
+                        <h2>Is my data secure?</h2>
+                        <p>
+                            Traffic is encrypted in transit. Workspaces are tenant-isolated and access-controlled. Vault secrets receive additional protections. See <a href='/security'>Security &amp; Privacy</a> for the full scope and boundaries.
+                        </p>
+                    </div>
+                </section>
+
+                <section class="faq-item">
+                    <p class="faq-number">06</p>
+                    <div class="faq-copy">
+                        <h2>What happens after data is handed to an agent?</h2>
+                        <p>
+                            drive9 protects storage, transport, and access boundaries before data reaches the agent process. Once data is intentionally provided to an agent, the agent and its runtime environment are responsible for how that data is used.
+                        </p>
+                    </div>
+                </section>
+
+                <section class="faq-item" id="billing">
+                    <p class="faq-number">07</p>
+                    <div class="faq-copy">
+                        <h2>How does pricing work?</h2>
+                        <p>
+                            Start free — no account needed. Every plan includes a monthly allowance of storage, operations, and large-file capacity; you only pay for usage beyond it. There are no seats and no subscriptions. See <a href="/pricing">Pricing</a> for what each plan includes. During the free preview, nothing is charged.
+                        </p>
+                    </div>
+                </section>
+
+                <section class="faq-item">
+                    <p class="faq-number">08</p>
+                    <div class="faq-copy">
+                        <h2>Why do I need a TiDB Cloud account?</h2>
+                        <p>
+                            Your TiDB Cloud account is where your file systems live and where billing happens. Signing in connects drive9 to one place for payment, invoices, and usage — no separate drive9 account or second bill to manage. You can try drive9 without one on the anonymous tier; an account is only needed when you grow past it.
+                        </p>
+                    </div>
+                </section>
+
+                <section class="faq-item">
+                    <p class="faq-number">09</p>
+                    <div class="faq-copy">
+                        <h2>Where do I see my usage and my bill?</h2>
+                        <p>
+                            In your <a href="https://tidbcloud.com" target="_blank" rel="noreferrer">TiDB Cloud console</a>. Your file systems appear alongside any databases you have, with live usage meters, a month-to-date total, and monthly invoices. The drive9 CLI also shows your current usage at any time.
+                        </p>
+                    </div>
+                </section>
+
+                <section class="faq-item">
+                    <p class="faq-number">10</p>
+                    <div class="faq-copy">
+                        <h2>How do I avoid surprise bills?</h2>
+                        <p>
+                            Set a monthly spending cap per file system — when you reach it, writes pause instead of billing continuing. You also get alerts as you approach your included allowance. And the anonymous tier has no card on file at all, so it can never charge you anything.
+                        </p>
+                    </div>
+                </section>
+
+                <section class="faq-item">
+                    <p class="faq-number">11</p>
+                    <div class="faq-copy">
+                        <h2>What happens when the free trial hits its cap?</h2>
+                        <p>
+                            Usage stops — a hard stop, not a bill. Your data stays put. Sign in with a TiDB Cloud account to claim the file system and keep going; everything carries over.
+                        </p>
+                    </div>
+                </section>
+
+                <section class="faq-item">
+                    <p class="faq-number">12</p>
+                    <div class="faq-copy">
+                        <h2>Will my agent's temp files run up the bill?</h2>
+                        <p>
+                            No. Build output, caches, <code>.git</code>, and tmp churn stay local and are never billed. Copying or moving files of any size is free too. Only the files your agents actually keep, and the work they actually do, count toward usage.
+                        </p>
+                    </div>
+                </section>
+
+                <section class="faq-item">
+                    <p class="faq-number">13</p>
+                    <div class="faq-copy">
+                        <h2>I have a billing question or issue — who do I contact?</h2>
+                        <p>
+                            Email <a href="mailto:hello@mem9.ai">hello@mem9.ai</a> and we'll sort it out. Invoice and payment questions can also go through TiDB Cloud support, available directly in the console.
+                        </p>
+                    </div>
+                </section>
+            </div>
+        </article>
+
+        <footer>
+            <div class="footer-brand">drive9</div>
+            <nav class="footer-links" aria-label="Footer">
+                <a href="/">Home</a>
+                <span class="footer-sep">/</span>
+                <a href='/pricing'>Pricing</a>
+                <span class="footer-sep">/</span>
+                <a href='/security'>Security</a>
+                <span class="footer-sep">/</span>
+                <a href='/sdk'>SDK</a>
+                <span class="footer-sep">/</span>
+                <a href="https://github.com/mem9-ai/drive9" target="_blank" rel="noreferrer">GitHub</a>
+            </nav>
+            <a class="powered-by" href="https://www.pingcap.com?utm_source=drive9&utm_medium=referral" target="_blank" rel="noreferrer">Powered by TiDB Cloud <img src="/tidb-logo.svg" alt="TiDB Cloud" width="20" height="23"></a>
+            <p class="footer-tagline">drive9.ai. Unlimited storage for AI agents.</p>
+        </footer>
+    </main>
+</body>
+</html>

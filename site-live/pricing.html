@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing — drive9</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <meta name="description" content="drive9 pricing. Start free with no account. Pay only for what your agents use.">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="page secondary-page pricing-page">
+        <header class="topbar">
+            <a class="brand" href="/" aria-label="drive9 home">drive9</a>
+        </header>
+
+        <article class="secondary-content pricing-content">
+            <p class="faq-kicker">Pricing</p>
+            <h1>Start free. Pay for what your agents use.</h1>
+
+            <p class="secondary-intro pricing-intro">
+                No seats, no subscriptions. Usage-based, with generous free allowances.
+            </p>
+
+            <p class="preview-note"><span class="preview-dot"></span>Free preview — billing starts end of Q3 2026. Nothing is charged before then.</p>
+
+            <!-- ---- Tiers ---- -->
+            <div class="tier-grid">
+                <div class="card tier">
+                    <p class="tier-name">Anonymous</p>
+                    <p class="tier-price">$0</p>
+                    <p class="tier-sub">No account. No card. Hard-capped — it can never bill you.</p>
+                    <ul class="tier-list">
+                        <li>1 file system</li>
+                        <li>Monthly usage allowance</li>
+                        <li>1 GB large-file storage</li>
+                        <li>Trial region: Singapore</li>
+                        <li>Full product — search, mount, SDKs</li>
+                    </ul>
+                    <p class="tier-foot">Outgrow it? Claim with an account — your data carries over.</p>
+                </div>
+
+                <div class="card tier tier-featured">
+                    <p class="tier-name">Agentic <span class="tier-tag">Most popular</span></p>
+                    <p class="tier-price">$0 <span>+ usage</span></p>
+                    <p class="tier-sub">Sign in with TiDB Cloud. Pay only beyond what's included.</p>
+                    <ul class="tier-list">
+                        <li>5 file systems</li>
+                        <li>5 GB storage / month included</li>
+                        <li>50M operations / month included</li>
+                        <li>10 GB large-file storage included</li>
+                        <li>All regions, spending caps &amp; alerts</li>
+                    </ul>
+                    <p class="tier-foot">One account, one bill — usage shows up in your TiDB Cloud console.</p>
+                </div>
+
+                <div class="card tier">
+                    <p class="tier-name">Enterprise</p>
+                    <p class="tier-price">Custom</p>
+                    <p class="tier-sub">For agent platforms and sandbox fleets at scale.</p>
+                    <ul class="tier-list">
+                        <li>Unlimited file systems</li>
+                        <li>Custom quotas &amp; volume discounts</li>
+                        <li>Dedicated clusters</li>
+                        <li>Compliance &amp; security review support</li>
+                        <li>Priority support &amp; SLA</li>
+                    </ul>
+                    <p class="tier-foot"><a href="mailto:hello@mem9.ai">Talk to us &rarr;</a></p>
+                </div>
+            </div>
+
+            <!-- ---- Resource pricing ---- -->
+            <p class="section-label">What you pay for</p>
+            <div class="resource-table">
+                <div class="resource-head">
+                    <span>Resource</span>
+                    <span>Included monthly</span>
+                    <span>Then</span>
+                </div>
+
+                <details class="resource-row">
+                    <summary>
+                        <span class="resource-name">Storage<i class="chev"></i></span>
+                        <span class="resource-incl">5 GB</span>
+                        <span class="resource-rate">$0.20 / GB</span>
+                    </summary>
+                    <div class="resource-detail">
+                        <p>The space your files and their search index occupy, measured daily and averaged over the month. Delete files and the meter goes down the same day.</p>
+                    </div>
+                </details>
+
+                <details class="resource-row">
+                    <summary>
+                        <span class="resource-name">Operations<i class="chev"></i></span>
+                        <span class="resource-incl">50M</span>
+                        <span class="resource-rate">$0.10 / 1M</span>
+                    </summary>
+                    <div class="resource-detail">
+                        <p>Everything your agents do: reads, writes, lists, and searches. Light actions like reading a small file count as a single unit; heavier ones like a semantic search across a big workspace count as more, in proportion to the work done. Your console and CLI show the running total — no math required.</p>
+                    </div>
+                </details>
+
+                <details class="resource-row">
+                    <summary>
+                        <span class="resource-name">Large files<i class="chev"></i></span>
+                        <span class="resource-incl">10 GB</span>
+                        <span class="resource-rate">$0.025 / GB</span>
+                    </summary>
+                    <div class="resource-detail">
+                        <p>Big files — datasets, builds, media — are stored on object storage at cost. drive9 routes them automatically; you never choose. They stay mountable and listable like everything else.</p>
+                    </div>
+                </details>
+
+                <details class="resource-row">
+                    <summary>
+                        <span class="resource-name">Data transfer<i class="chev"></i></span>
+                        <span class="resource-incl">Uploads free</span>
+                        <span class="resource-rate">$0.09 / GB out</span>
+                    </summary>
+                    <div class="resource-detail">
+                        <p>Uploading is always free, whatever the size. Downloads of large files are billed per GB. Small-file reads count as operations, not transfer.</p>
+                    </div>
+                </details>
+            </div>
+
+            <div class="protect-row">
+                <p class="protect-item"><span class="ok">&#10003;</span> Temp files &amp; build caches never billed</p>
+                <p class="protect-item"><span class="ok">&#10003;</span> Copy &amp; move are free, any size</p>
+                <p class="protect-item"><span class="ok">&#10003;</span> Hard spending caps, no surprise bills</p>
+            </div>
+
+            <!-- ---- Estimator ---- -->
+            <p class="section-label">Estimate your month</p>
+            <div class="estimator">
+                <div class="est-controls">
+                    <div class="est-control">
+                        <label for="est-agents">Agents<span class="est-val" id="est-agents-val">1</span></label>
+                        <input type="range" id="est-agents" min="1" max="20" value="1">
+                    </div>
+                    <div class="est-control">
+                        <label for="est-tasks">Tasks per agent / day<span class="est-val" id="est-tasks-val">20</span></label>
+                        <input type="range" id="est-tasks" min="5" max="100" step="5" value="20">
+                    </div>
+                    <div class="est-control">
+                        <label for="est-storage">Workspace size<span class="est-val" id="est-storage-val">2 GB</span></label>
+                        <input type="range" id="est-storage" min="1" max="50" value="2">
+                    </div>
+                    <div class="est-control">
+                        <label for="est-large">Large files<span class="est-val" id="est-large-val">3 GB</span></label>
+                        <input type="range" id="est-large" min="0" max="100" value="3">
+                    </div>
+                </div>
+
+                <div class="receipt est-receipt">
+                    <p class="receipt-title">Estimated monthly bill</p>
+                    <div class="receipt-row"><span id="est-ops-line">~1M operations</span><span class="dots"></span><span id="est-ops-cost">included</span></div>
+                    <div class="receipt-row"><span id="est-storage-line">2 GB stored</span><span class="dots"></span><span id="est-storage-cost">included</span></div>
+                    <div class="receipt-row"><span id="est-large-line">3 GB large files</span><span class="dots"></span><span id="est-large-cost">included</span></div>
+                    <div class="receipt-total"><span>Total</span><span class="dots"></span><span id="est-total">$0.00</span></div>
+                </div>
+            </div>
+            <p class="receipt-note">A rough estimate based on typical coding-agent workloads. Most solo setups stay at $0.</p>
+
+            <section class="pricing-more">
+                <p>
+                    Where to see your bill, how caps work, what happens at the trial ceiling —
+                    answered in the <a href="/faq#billing">FAQ</a>.
+                </p>
+            </section>
+        </article>
+
+        <footer>
+            <div class="footer-brand">drive9</div>
+            <nav class="footer-links" aria-label="Footer">
+                <a href="/">Home</a>
+                <span class="footer-sep">/</span>
+                <a href='/faq'>FAQ</a>
+                <span class="footer-sep">/</span>
+                <a href='/security'>Security</a>
+                <span class="footer-sep">/</span>
+                <a href="https://github.com/mem9-ai/drive9" target="_blank" rel="noreferrer">GitHub</a>
+            </nav>
+            <a class="powered-by" href="https://www.pingcap.com?utm_source=drive9&utm_medium=referral" target="_blank" rel="noreferrer">Powered by TiDB Cloud <img src="/tidb-logo.svg" alt="TiDB Cloud" width="20" height="23"></a>
+            <p class="footer-tagline">drive9.ai. Unlimited storage for AI agents.</p>
+        </footer>
+    </main>
+
+    <script>
+    (() => {
+        const $ = id => document.getElementById(id);
+        const fmt = n => '$' + n.toFixed(2);
+        const fmtOps = n => n >= 1e6 ? '~' + (n / 1e6 < 10 ? (n / 1e6).toFixed(1) : Math.round(n / 1e6)) + 'M' : '~' + Math.round(n / 1e3) + 'K';
+
+        const INCL_OPS = 50e6, INCL_GB = 5, INCL_LARGE = 10;
+        const RATE_OPS = 0.10 / 1e6, RATE_GB = 0.20, RATE_LARGE = 0.025;
+        const OPS_PER_TASK = 1700;
+
+        function update() {
+            const agents = +$('est-agents').value;
+            const tasks = +$('est-tasks').value;
+            const gb = +$('est-storage').value;
+            const large = +$('est-large').value;
+
+            $('est-agents-val').textContent = agents;
+            $('est-tasks-val').textContent = tasks;
+            $('est-storage-val').textContent = gb + ' GB';
+            $('est-large-val').textContent = large + ' GB';
+
+            const ops = agents * tasks * OPS_PER_TASK * 30;
+            const opsCost = Math.max(0, ops - INCL_OPS) * RATE_OPS;
+            const gbCost = Math.max(0, gb - INCL_GB) * RATE_GB;
+            const largeCost = Math.max(0, large - INCL_LARGE) * RATE_LARGE;
+
+            $('est-ops-line').textContent = fmtOps(ops) + ' operations';
+            $('est-storage-line').textContent = gb + ' GB stored';
+            $('est-large-line').textContent = large + ' GB large files';
+            $('est-ops-cost').textContent = opsCost > 0 ? fmt(opsCost) : 'included';
+            $('est-storage-cost').textContent = gbCost > 0 ? fmt(gbCost) : 'included';
+            $('est-large-cost').textContent = largeCost > 0 ? fmt(largeCost) : 'included';
+
+            const total = opsCost + gbCost + largeCost;
+            $('est-total').textContent = fmt(total);
+            $('est-total').classList.toggle('est-zero', total === 0);
+        }
+
+        ['est-agents', 'est-tasks', 'est-storage', 'est-large'].forEach(id => $(id).addEventListener('input', update));
+        update();
+    })();
+    </script>
+</body>
+</html>
