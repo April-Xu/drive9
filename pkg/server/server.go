@@ -51,6 +51,7 @@ type Config struct {
 	Logger           *zap.Logger
 	SemanticEmbedder embedding.Client
 	SemanticWorkers  SemanticWorkerOptions
+	SiteDir          string
 }
 
 type Server struct {
@@ -237,6 +238,9 @@ func NewWithConfig(cfg Config) *Server {
 			r.URL.Path = "/" + sub
 			localS3.Handler().ServeHTTP(w, r)
 		}))
+	}
+	if strings.TrimSpace(cfg.SiteDir) != "" {
+		mux.Handle("/", http.FileServer(http.Dir(cfg.SiteDir)))
 	}
 
 	s.mux = mux

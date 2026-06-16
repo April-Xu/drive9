@@ -102,6 +102,7 @@ func main() {
 	if err != nil {
 		die(err)
 	}
+	siteDir := siteDirFromEnv()
 	semanticEmbedder, semanticWorkerOpts, err := buildSemanticWorkerConfigFromEnv()
 	if err != nil {
 		die(err)
@@ -253,6 +254,7 @@ func main() {
 			Logger:           srvLogger,
 			SemanticEmbedder: semanticEmbedder,
 			SemanticWorkers:  semanticWorkerOpts,
+			SiteDir:          siteDir,
 		}, backendOptions, false); err != nil {
 			die(err)
 		}
@@ -271,6 +273,7 @@ func main() {
 		Logger:           srvLogger,
 		SemanticEmbedder: semanticEmbedder,
 		SemanticWorkers:  semanticWorkerOpts,
+		SiteDir:          siteDir,
 	}).ListenAndServe(addr))
 }
 
@@ -279,6 +282,18 @@ func envOr(key, fallback string) string {
 		return value
 	}
 	return fallback
+}
+
+func siteDirFromEnv() string {
+	if value := strings.TrimSpace(os.Getenv("DRIVE9_SITE_DIR")); value != "" {
+		return value
+	}
+	for _, candidate := range []string{"/site", "site"} {
+		if info, err := os.Stat(candidate); err == nil && info.IsDir() {
+			return candidate
+		}
+	}
+	return ""
 }
 
 func s3ConfigFromEnv() s3Config {
@@ -356,6 +371,7 @@ environment:
   DRIVE9_VAULT_MASTER_KEY   32-byte hex key for vault DEK wrapping (omit to disable vault)
   DRIVE9_MAX_UPLOAD_BYTES maximum allowed upload size in bytes (default: %d, minimum: 1048576)
   DRIVE9_LOG_LEVEL debug|info|warn|error (default: info)
+  DRIVE9_SITE_DIR   static website directory (default: /site in Docker, ./site in local repo)
   DRIVE9_BENCH_TIMING_LOG_ENABLED true|false to emit benchmark timing logs on successful server hot paths (default: false)
   DRIVE9_QUOTA_SOURCE tenant|server quota enforcement source (default: tenant)
   DRIVE9_TENANT_PROVIDER db9|tidb_zero|tidb_cloud_starter (default for provisioning)

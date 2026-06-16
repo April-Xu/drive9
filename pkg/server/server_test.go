@@ -111,6 +111,50 @@ func newLocalTenantShimServer(t *testing.T, apiKey string) *Server {
 	return NewWithConfig(Config{Backend: b, LocalTenantAPIKey: apiKey})
 }
 
+func TestStaticSiteServesRootWithoutBreakingHealthz(t *testing.T) {
+	siteDir := t.TempDir()
+	if err := os.WriteFile(siteDir+"/index.html", []byte("<!doctype html><title>drive9</title>"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(siteDir+"/tidb-cloud-lab.html", []byte("<!doctype html><title>TiDB Cloud Lab</title>"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+
+	s := NewWithConfig(Config{SiteDir: siteDir})
+	ts := httptest.NewServer(s)
+	defer ts.Close()
+
+	resp, err := http.Get(ts.URL + "/")
+	if err != nil {
+		t.Fatal(err)
+	}
+	body, _ := io.ReadAll(resp.Body)
+	_ = resp.Body.Close()
+	if resp.StatusCode != http.StatusOK || !strings.Contains(string(body), "drive9") {
+		t.Fatalf("root status=%d body=%q", resp.StatusCode, body)
+	}
+
+	resp, err = http.Get(ts.URL + "/tidb-cloud-lab.html")
+	if err != nil {
+		t.Fatal(err)
+	}
+	body, _ = io.ReadAll(resp.Body)
+	_ = resp.Body.Close()
+	if resp.StatusCode != http.StatusOK || !strings.Contains(string(body), "TiDB Cloud Lab") {
+		t.Fatalf("lab status=%d body=%q", resp.StatusCode, body)
+	}
+
+	resp, err = http.Get(ts.URL + "/healthz")
+	if err != nil {
+		t.Fatal(err)
+	}
+	body, _ = io.ReadAll(resp.Body)
+	_ = resp.Body.Close()
+	if resp.StatusCode != http.StatusOK || !strings.Contains(string(body), `"status":"ok"`) {
+		t.Fatalf("healthz status=%d body=%q", resp.StatusCode, body)
+	}
+}
+
 func TestWriteAndRead(t *testing.T) {
 	s := newTestServer(t)
 	ts := httptest.NewServer(s)

@@ -10,6 +10,7 @@ on:
       - 'go.sum'
       - 'Dockerfile'
       - 'Makefile'
+      - 'site/**'
       - '.github/workflows/dev-cd.yml'
   workflow_dispatch:
 

@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>drive9 x TiDB Cloud — AI Workspace Lab</title>
+    <meta name="description" content="Try a claimable AI workspace demo for Game LiveOps, Robot Fleet Ops, and Agent Platform teams. Built with drive9 and TiDB Cloud.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="lab-page">
+    <div class="bg-grid"></div>
+
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <span class="logo-icon">◆</span>
+                <span class="logo-text">drive9</span>
+            </a>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="#workspace">Workspace</a>
+                <a href="#evidence">Evidence</a>
+                <a href="https://github.com/mem9-ai/drive9" target="_blank" class="nav-github" aria-label="GitHub">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="lab-hero" id="workspace">
+            <div class="container lab-hero-grid">
+                <div class="lab-hero-copy">
+                    <div class="hero-badge">
+                        <span class="badge-dot"></span>
+                        drive9 x TiDB Cloud lab
+                    </div>
+                    <h1 class="hero-title">
+                        Try a claimable<br>
+                        <span class="gradient-text">AI workspace_</span>
+                    </h1>
+                    <p class="hero-subtitle lab-subtitle">
+                        Pick a vertical scenario, personalize the workload, run an evidence-backed analysis, then claim the generated workspace into a TiDB Cloud starter journey.
+                    </p>
+                    <div class="lab-controls" aria-label="Choose a vertical scenario">
+                        <button class="lab-choice is-active" data-scenario="game">
+                            <span>◆</span>
+                            <strong>Game</strong>
+                            <small>LiveOps recovery</small>
+                        </button>
+                        <button class="lab-choice" data-scenario="robot">
+                            <span>◇</span>
+                            <strong>Robot</strong>
+                            <small>Fleet incident replay</small>
+                        </button>
+                        <button class="lab-choice" data-scenario="agent">
+                            <span>◆</span>
+                            <strong>Agent</strong>
+                            <small>Persistent workspace</small>
+                        </button>
+                    </div>
+                </div>
+
+                <aside class="lab-personalize-card">
+                    <div class="lab-panel-title">
+                        <span>01</span>
+                        <h2>Personalize the demo</h2>
+                    </div>
+                    <label>
+                        Your role
+                        <select id="roleInput">
+                            <option>Founder / GM</option>
+                            <option>Product lead</option>
+                            <option>Platform engineer</option>
+                            <option>Field ops lead</option>
+                        </select>
+                    </label>
+                    <label>
+                        Business object
+                        <input id="objectInput" value="Patch 1.8" maxlength="42">
+                    </label>
+                    <label>
+                        Metric you care about
+                        <input id="metricInput" value="D2 retention" maxlength="42">
+                    </label>
+                    <button class="cta-button primary lab-wide-button" id="runButton">Run live analysis</button>
+                    <p class="lab-note">No signup required. This public version uses realistic sample workload data and produces a claimable handoff manifest.</p>
+                </aside>
+            </div>
+        </section>
+
+        <section class="lab-workspace-section">
+            <div class="container lab-workspace-grid">
+                <section class="lab-panel lab-story-panel">
+                    <div class="lab-panel-title">
+                        <span>02</span>
+                        <h2 id="scenarioTitle">Game LiveOps Analyst</h2>
+                    </div>
+                    <p class="lab-question" id="scenarioQuestion"></p>
+                    <div class="lab-metrics" id="metrics"></div>
+                    <div class="lab-progress" id="progress">
+                        <div class="lab-step">
+                            <b>SQL state</b>
+                            <span>Waiting</span>
+                        </div>
+                        <div class="lab-step">
+                            <b>Hybrid retrieval</b>
+                            <span>Waiting</span>
+                        </div>
+                        <div class="lab-step">
+                            <b>Workspace brief</b>
+                            <span>Waiting</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="lab-panel lab-action-panel">
+                    <div class="lab-panel-title">
+                        <span>03</span>
+                        <h2>Decision brief</h2>
+                    </div>
+                    <div class="code-window lab-terminal">
+                        <div class="code-window-header">
+                            <div class="code-window-dots"><span></span><span></span><span></span></div>
+                            <div class="code-window-title" id="workspaceRoot"></div>
+                        </div>
+                        <pre class="code-window-content"><code id="briefOutput">Select a scenario and run the analysis.</code></pre>
+                    </div>
+                    <button class="cta-button secondary lab-wide-button" id="claimButton" disabled>Claim to TiDB Cloud</button>
+                    <div class="claim-card" id="claimCard" hidden></div>
+                </section>
+            </div>
+        </section>
+
+        <section class="lab-evidence-section" id="evidence">
+            <div class="container">
+                <h2 class="section-title">Evidence you can inspect</h2>
+                <p class="section-subtitle">TiDB Cloud gives the live operational state. drive9 keeps the file paths, generated artifacts, tool traces, and handoff memory.</p>
+                <div class="lab-evidence-grid">
+                    <div class="lab-panel">
+                        <div class="lab-panel-title">
+                            <span>SQL</span>
+                            <h3>TiDB query trace</h3>
+                        </div>
+                        <div id="queries" class="lab-query-list"></div>
+                    </div>
+                    <div class="lab-panel">
+                        <div class="lab-panel-title">
+                            <span>FS</span>
+                            <h3>drive9 evidence bundle</h3>
+                        </div>
+                        <div id="files" class="lab-file-list"></div>
+                    </div>
+                    <div class="lab-panel">
+                        <div class="lab-panel-title">
+                            <span>AI</span>
+                            <h3>Retrieval evidence</h3>
+                        </div>
+                        <div id="retrievals" class="lab-retrieval-list"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>drive9 x TiDB Cloud lab — claimable AI workspaces for vertical workloads</p>
+        </div>
+    </footer>
+
+    <script>
+        const scenarios = {
+            game: {
+                title: "Game LiveOps Analyst",
+                object: "Patch 1.8",
+                metric: "D2 retention",
+                question: "Why did patch 1.8 hurt retention, and what experiment should LiveOps run next?",
+                root: "drive9:/game/starlane/patch-1.8/liveops-review/",
+                metrics: [
+                    ["D2 retention", "31.8%", "-6.4 pp"],
+                    ["Level 12 fail rate", "47.2%", "+18.9 pp"],
+                    ["Gem sink velocity", "1.42x", "+0.36x"],
+                    ["Whale ARPPU", "$74.10", "+3.8%"]
+                ],
+                queries: [
+                    ["Fail-rate hotspot", "SELECT level_id, player_segment, fail_rate FROM player_events WHERE patch_version = '1.8' ORDER BY fail_rate DESC LIMIT 1;"],
+                    ["Economy pressure", "SELECT COUNT(*) AS spend_events, SUM(amount) AS gem_spend FROM game_player_events WHERE event_name = 'currency_spent';"],
+                    ["Monetization check", "SELECT COUNT(*) AS purchases, SUM(amount) AS gross_revenue FROM game_player_events WHERE event_name = 'purchase';"]
+                ],
+                files: [
+                    ["exports/player_events_2026-06-10.csv", "High-volume event stream with level_start, level_failed, currency_spent, session_end."],
+                    ["replays/level12_failed_runs.json", "Replay summaries showing repeated boss failures around the same progression band."],
+                    ["notes/patch_1.8_design_notes.md", "Design notes for boss HP, gem cost, and energy recharge changes."],
+                    ["outputs/liveops_recovery_plan.md", "Generated A/B experiment plan and 48-hour monitoring guardrails."]
+                ],
+                retrievals: [
+                    ["SQL", "Level 12 has the highest fail rate for first-week casual players."],
+                    ["Vector", "Feedback clusters mention energy wall and gem upgrade pressure."],
+                    ["Full-text", "Patch notes changed the upgrade cost multiplier between levels 10 and 13."]
+                ],
+                recommendation: "Reduce Level 12 boss pressure, smooth upgrade costs around the same progression band, and monitor fail-rate, gem spend, purchase conversion, and refund tickets side by side for 48 hours."
+            },
+            robot: {
+                title: "Robot Fleet Incident Replay",
+                object: "R-204",
+                metric: "Avg recovery time",
+                question: "Why did robot R-204 fail docking, and have we seen this pattern before?",
+                root: "drive9:/robots/R-204/incidents/I-20260610-docking/",
+                metrics: [
+                    ["Docking failure", "7.8%", "+5.1 pp"],
+                    ["Affected firmware", "4.7.2", "single version"],
+                    ["Avg recovery time", "11m 42s", "+8m"],
+                    ["Similar incidents", "18", "30d"]
+                ],
+                queries: [
+                    ["Firmware cluster", "SELECT firmware_version, COUNT(*) AS retry_events FROM robot_events WHERE event_type IN ('marker_detection_lost','alignment_retry') GROUP BY firmware_version;"],
+                    ["Dock concentration", "SELECT dock_id, COUNT(*) AS marker_loss_events FROM robot_events WHERE event_type = 'marker_detection_lost' GROUP BY dock_id;"],
+                    ["Telemetry slice", "SELECT event_time, robot_id, event_type, pose_covariance FROM robot_events WHERE workspace_id = ? ORDER BY event_time;"]
+                ],
+                files: [
+                    ["telemetry/window_21-10_21-20.csv", "Incident-window telemetry with pose covariance and exposure deltas."],
+                    ["camera/final_approach_frame.png", "Camera frame around the reflective floor zone and dock marker."],
+                    ["configs/firmware_4.7.2_diff.yaml", "Docking controller config changes for the affected firmware."],
+                    ["outputs/field_action_brief.md", "Generated rollback, exposure pinning, and dock remap action plan."]
+                ],
+                retrievals: [
+                    ["SQL", "Firmware 4.7.2 leads retry-like events with peak exposure delta."],
+                    ["Vector", "Similar incidents mention reflective floor and marker loss near dock approach."],
+                    ["Full-text", "Field note points to exposure oscillation near dock D-17."]
+                ],
+                recommendation: "Rollback docking controller on firmware 4.7.2 for the affected cohort, pin exposure during final approach, and remap dock D-17 before the next field shift."
+            },
+            agent: {
+                title: "Persistent Agent Workspace",
+                object: "Cloud migration task",
+                metric: "Context recovered",
+                question: "Can an agent resume a long task instead of starting from scratch?",
+                root: "drive9:/agents/acme-cloud-migration/workspace/",
+                metrics: [
+                    ["Completed runs", "3", "+2 resumed"],
+                    ["Expired sessions", "1", "recovered"],
+                    ["Source artifacts", "41", "indexed"],
+                    ["Context recovered", "94%", "+94 pp"]
+                ],
+                queries: [
+                    ["Run continuity", "SELECT status, COUNT(*) AS run_count FROM agent_runs WHERE workspace_id = ? GROUP BY status;"],
+                    ["Workspace contents", "SELECT artifact_type, COUNT(*) FROM artifacts WHERE workspace_id = ? GROUP BY artifact_type;"],
+                    ["Memory recall", "SELECT artifact_id, chunk_text FROM memory_chunks WHERE workspace_id = ? ORDER BY vector_distance LIMIT 1;"]
+                ],
+                files: [
+                    ["source/repo_inventory.json", "Repository scan with service boundaries and migration risk tags."],
+                    ["notes/handoff.md", "Agent-authored handoff notes after sandbox expiration."],
+                    ["outputs/migration_plan.md", "Generated plan that reuses previous source scan and risk memory."],
+                    ["tool-calls/db_inventory.log", "Tool traces from inventory, SQL review, and rollback planning."]
+                ],
+                retrievals: [
+                    ["SQL", "Expired run still led to successful completion paths on resume."],
+                    ["Vector", "Top memory recall points to dual-write rollback risk."],
+                    ["Full-text", "Handoff note preserves checkpoint, blocker, and next command."]
+                ],
+                recommendation: "Treat this as the handoff proof point: the next agent can resume from source artifacts, semantic memory, and generated notes instead of re-scanning the estate."
+            }
+        };
+
+        let currentScenario = "game";
+        let runComplete = false;
+
+        const byId = (id) => document.getElementById(id);
+
+        function renderScenario() {
+            const scenario = scenarios[currentScenario];
+            byId("scenarioTitle").textContent = scenario.title;
+            byId("scenarioQuestion").textContent = scenario.question;
+            byId("workspaceRoot").textContent = scenario.root;
+            byId("objectInput").value = scenario.object;
+            byId("metricInput").value = scenario.metric;
+            byId("briefOutput").textContent = "Run the analysis to create an evidence-backed decision brief.";
+            byId("claimButton").disabled = true;
+            byId("claimCard").hidden = true;
+            runComplete = false;
+
+            byId("metrics").innerHTML = scenario.metrics.map(([label, value, delta]) => `
+                <div class="lab-metric">
+                    <span>${label}</span>
+                    <strong>${value}</strong>
+                    <small>${delta}</small>
+                </div>
+            `).join("");
+            byId("queries").innerHTML = scenario.queries.map(([label, sql]) => `
+                <div class="lab-query">
+                    <b>${label}</b>
+                    <code>${sql}</code>
+                </div>
+            `).join("");
+            byId("files").innerHTML = scenario.files.map(([path, summary]) => `
+                <div class="lab-file">
+                    <code>${path}</code>
+                    <p>${summary}</p>
+                </div>
+            `).join("");
+            byId("retrievals").innerHTML = scenario.retrievals.map(([kind, excerpt]) => `
+                <div class="lab-retrieval">
+                    <b>${kind}</b>
+                    <p>${excerpt}</p>
+                </div>
+            `).join("");
+            renderSteps(0);
+        }
+
+        function renderSteps(activeCount) {
+            document.querySelectorAll(".lab-step").forEach((step, index) => {
+                step.classList.toggle("is-done", index < activeCount);
+                step.querySelector("span").textContent = index < activeCount ? "Complete" : "Waiting";
+            });
+        }
+
+        async function runAnalysis() {
+            const scenario = scenarios[currentScenario];
+            const role = byId("roleInput").value;
+            const object = byId("objectInput").value.trim() || scenario.object;
+            const metric = byId("metricInput").value.trim() || scenario.metric;
+            byId("runButton").disabled = true;
+            byId("claimButton").disabled = true;
+            byId("briefOutput").textContent = "Reading TiDB Cloud sample state...";
+            for (let step = 1; step <= 3; step += 1) {
+                await new Promise((resolve) => setTimeout(resolve, 520));
+                renderSteps(step);
+                if (step === 2) {
+                    byId("briefOutput").textContent = "Joining SQL, vector recall, and drive9 file evidence...";
+                }
+            }
+            const timestamp = new Date().toISOString();
+            byId("briefOutput").textContent =
+`workspace: ${scenario.root}
+persona: ${role}
+business_object: ${object}
+metric: ${metric}
+generated_at: ${timestamp}
+
+Recommendation:
+${scenario.recommendation}`;
+            runComplete = true;
+            byId("claimButton").disabled = false;
+            byId("runButton").disabled = false;
+        }
+
+        function claimWorkspace() {
+            if (!runComplete) return;
+            const scenario = scenarios[currentScenario];
+            const claimId = `claim-${currentScenario}-${Date.now()}`;
+            byId("claimCard").hidden = false;
+            byId("claimCard").innerHTML = `
+                <span>${claimId}</span>
+                <strong>TiDB Cloud Starter handoff manifest</strong>
+                <p>${scenario.files.length} files, ${scenario.queries.length} query traces, and ${scenario.retrievals.length} retrieval hits are ready to seed into a customer-owned workspace.</p>
+                <code>${scenario.root}outputs/claims/${claimId}.json</code>
+            `;
+        }
+
+        document.querySelectorAll(".lab-choice").forEach((button) => {
+            button.addEventListener("click", () => {
+                currentScenario = button.dataset.scenario;
+                document.querySelectorAll(".lab-choice").forEach((item) => item.classList.remove("is-active"));
+                button.classList.add("is-active");
+                renderScenario();
+            });
+        });
+        byId("runButton").addEventListener("click", runAnalysis);
+        byId("claimButton").addEventListener("click", claimWorkspace);
+        renderScenario();
+    </script>
+</body>
+</html>
