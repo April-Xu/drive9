@@ -45,7 +45,7 @@
                         <span class="gradient-text">keep the work_</span>
                     </h1>
                     <p class="hero-subtitle lab-subtitle">
-                        Most AI demos stop at an answer. This lab lets you step through a real business incident, use TiDB Cloud for live operating signals, use drive9 to keep the evidence and generated work, then claim the workspace.
+                        Walk through a real business incident from guesswork to action. TiDB Cloud brings the live operating signals into view; drive9 turns the investigation into evidence, generated work, and a decision trail your team can reuse.
                     </p>
                     <div class="problem-map" aria-label="How drive9 and TiDB Cloud solve the problem together">
                         <div class="problem-node">
@@ -69,7 +69,7 @@
                         <div class="problem-node is-outcome">
                             <span>You</span>
                             <strong>Clear next move</strong>
-                            <small>You can inspect, act, hand off, and claim it.</small>
+                            <small>You can inspect, act, and hand it off with confidence.</small>
                         </div>
                     </div>
                 </div>
@@ -96,47 +96,42 @@
                             <small>Durable workbench</small>
                         </button>
                     </div>
-                    <label>
-                        Your role
-                        <select id="roleInput"></select>
-                    </label>
-                    <label>
-                        Business object
-                        <input id="objectInput" value="Patch 1.8" maxlength="42">
-                    </label>
-                    <label>
-                        Metric you care about
-                        <input id="metricInput" value="D2 retention" maxlength="42">
-                    </label>
-                    <button class="cta-button primary lab-wide-button" id="runButton">Diagnose patch drop</button>
-                    <p class="lab-note">No signup required. The public lab uses realistic sample data so you can feel the workflow before connecting your own TiDB Cloud account.</p>
+                    <div class="walkthrough-card" aria-live="polite">
+                        <span id="walkthroughStep">Step 1 of 4</span>
+                        <strong id="walkthroughTitle">Start with the messy incident</strong>
+                        <p id="walkthroughHint">Choose a seat, then advance the walkthrough one decision at a time.</p>
+                    </div>
+                    <button class="cta-button primary lab-wide-button" id="runButton">Start investigation</button>
+                    <p class="lab-note">No signup required. The lab uses realistic sample data so the story works before a customer connects their own TiDB Cloud account.</p>
                 </aside>
             </div>
         </section>
 
-        <section class="lab-workspace-section">
+        <section class="lab-walkthrough-section">
             <div class="container">
-                <div class="stakeholder-layout">
-                    <section class="lab-panel stakeholder-card">
+                <div class="walkthrough-shell">
+                    <section class="lab-panel stakeholder-card story-card">
                         <div class="lab-panel-title">
                             <span>02</span>
                             <h2 id="scenarioTitle">Game LiveOps Lead</h2>
                         </div>
-                        <p class="lab-eyebrow">My problem</p>
+                        <p class="lab-eyebrow" id="stageEyebrow">Before drive9 + TiDB Cloud</p>
                         <h3 id="scenarioHeadline"></h3>
                         <p class="lab-question" id="scenarioQuestion"></p>
-                        <div class="impact-strip" id="impactStrip"></div>
+                        <div class="story-stepper" id="storyStepper" aria-label="Walkthrough progress"></div>
                     </section>
 
-                    <section class="lab-panel stakeholder-card is-warning">
-                        <p class="lab-eyebrow">Without drive9 + TiDB Cloud</p>
-                        <ul class="plain-list" id="withoutList"></ul>
-                    </section>
-
-                    <section class="lab-panel stakeholder-card">
-                        <p class="lab-eyebrow">When I am in this situation</p>
-                        <p class="lab-question" id="momentText"></p>
-                        <div class="lab-metrics" id="metrics"></div>
+                    <section class="lab-panel visual-panel">
+                        <div class="visual-header">
+                            <div>
+                                <p class="lab-eyebrow" id="visualEyebrow">Messy signals</p>
+                                <h3 id="visualTitle">Everyone has a different explanation.</h3>
+                            </div>
+                            <span id="visualStatus">Before</span>
+                        </div>
+                        <div class="incident-map" id="incidentMap"></div>
+                        <div class="signal-chart" id="signalChart" aria-label="Scenario signal chart"></div>
+                        <div class="decision-card" id="decisionCard"></div>
                     </section>
                 </div>
             </div>
@@ -147,22 +142,22 @@
                 <section class="lab-panel lab-story-panel">
                     <div class="lab-panel-title">
                         <span>03</span>
-                        <h2>What you do with the agent</h2>
+                        <h2>What changes as you walk it</h2>
                     </div>
-                    <p class="lab-note">Click the action button above. The agent does not replace you; it gives you the missing state, evidence, and next move so you stay in control.</p>
+                    <p class="lab-note">Each step unlocks a different kind of control: the live state, the evidence, then a decision your team can inspect.</p>
                     <div class="lab-progress" id="progress">
                         <div class="lab-step">
-                            <b>Read TiDB signals</b>
+                            <b>TiDB Cloud reveals the operating state</b>
                             <span>Waiting</span>
                             <p></p>
                         </div>
                         <div class="lab-step">
-                            <b>Collect drive9 evidence</b>
+                            <b>drive9 preserves the investigation</b>
                             <span>Waiting</span>
                             <p></p>
                         </div>
                         <div class="lab-step">
-                            <b>Draft your action pack</b>
+                            <b>You choose the next move</b>
                             <span>Waiting</span>
                             <p></p>
                         </div>
@@ -172,17 +167,17 @@
                 <section class="lab-panel lab-action-panel">
                     <div class="lab-panel-title">
                         <span>04</span>
-                        <h2 id="outputTitle">48-hour LiveOps action plan</h2>
+                        <h2 id="outputTitle">What you can now say</h2>
                     </div>
                     <div class="code-window lab-terminal">
                         <div class="code-window-header">
                             <div class="code-window-dots"><span></span><span></span><span></span></div>
                             <div class="code-window-title" id="workspaceRoot"></div>
                         </div>
-                        <pre class="code-window-content"><code id="briefOutput">Choose a scenario and run the action. The result will read like something you can send to the team, not a generic AI answer.</code></pre>
+                        <pre class="code-window-content"><code id="briefOutput">Start the walkthrough. The brief will build up as you uncover the live state, evidence, and action path.</code></pre>
                     </div>
                     <div class="effect-list" id="effectList"></div>
-                    <button class="cta-button secondary lab-wide-button" id="claimButton" disabled>Save this patch war room to TiDB Cloud</button>
+                    <button class="cta-button secondary lab-wide-button" id="claimButton" disabled>Claim this workspace in TiDB Cloud</button>
                     <div class="claim-card" id="claimCard" hidden></div>
                 </section>
             </div>
@@ -191,7 +186,7 @@
         <section class="lab-evidence-section" id="evidence">
             <div class="container">
                 <h2 class="section-title">What the agent actually used</h2>
-                <p class="section-subtitle">This is the progressive reveal: first you see the business problem, then the agent exposes which live signals, files, and memories support the recommendation.</p>
+                <p class="section-subtitle">These panels unlock as the story progresses, so the user sees why each piece matters instead of reading a static explainer.</p>
                 <div class="lab-evidence-grid">
                     <div class="lab-panel">
                         <div class="lab-panel-title">
@@ -397,43 +392,59 @@
             }
         };
 
+        const stages = [
+            {
+                key: "before",
+                step: "Step 1 of 4",
+                eyebrow: "Before drive9 + TiDB Cloud",
+                visualEyebrow: "Messy signals",
+                visualTitle: "Everyone has a different explanation.",
+                status: "Before",
+                button: "Show live signals"
+            },
+            {
+                key: "tidb",
+                step: "Step 2 of 4",
+                eyebrow: "TiDB Cloud enters",
+                visualEyebrow: "Live operating state",
+                visualTitle: "The noisy signals become queryable state.",
+                status: "TiDB",
+                button: "Collect evidence with drive9"
+            },
+            {
+                key: "drive9",
+                step: "Step 3 of 4",
+                eyebrow: "drive9 enters",
+                visualEyebrow: "Evidence workspace",
+                visualTitle: "Files, notes, traces, and generated work stay together.",
+                status: "drive9",
+                button: "Draft the next move"
+            },
+            {
+                key: "decision",
+                step: "Step 4 of 4",
+                eyebrow: "You decide",
+                visualEyebrow: "Decision trail",
+                visualTitle: "You can explain the action and hand it off.",
+                status: "Decision",
+                button: "Replay from start"
+            }
+        ];
+
         let currentScenario = "game";
-        let runComplete = false;
+        let currentStage = 0;
 
         const byId = (id) => document.getElementById(id);
 
         function renderScenario() {
             const scenario = scenarios[currentScenario];
+            currentStage = 0;
             byId("scenarioTitle").textContent = scenario.title;
-            byId("scenarioHeadline").textContent = scenario.headline;
-            byId("scenarioQuestion").textContent = scenario.question;
-            byId("momentText").textContent = scenario.moment;
             byId("workspaceRoot").textContent = scenario.root;
-            byId("objectInput").value = scenario.object;
-            byId("metricInput").value = scenario.metric;
-            byId("runButton").textContent = scenario.button;
-            byId("outputTitle").textContent = scenario.outputTitle;
             byId("claimButton").textContent = scenario.claimLabel;
-            byId("briefOutput").textContent = "Run the action. The result will read like something you can send to the team, not a generic AI answer.";
             byId("claimButton").disabled = true;
             byId("claimCard").hidden = true;
-            runComplete = false;
 
-            byId("roleInput").innerHTML = scenario.roles.map((role) => `<option>${role}</option>`).join("");
-            byId("impactStrip").innerHTML = scenario.impacts.map(([label, body]) => `
-                <div class="impact-mini">
-                    <span>${label}</span>
-                    <strong>${body}</strong>
-                </div>
-            `).join("");
-            byId("withoutList").innerHTML = scenario.without.map((item) => `<li>${item}</li>`).join("");
-            byId("metrics").innerHTML = scenario.metrics.map(([label, value, delta]) => `
-                <div class="lab-metric">
-                    <span>${label}</span>
-                    <strong>${value}</strong>
-                    <small>${delta}</small>
-                </div>
-            `).join("");
             byId("queries").innerHTML = scenario.queries.map(([label, sql]) => `
                 <div class="lab-query">
                     <b>${label}</b>
@@ -452,63 +463,223 @@
                     <p>${excerpt}</p>
                 </div>
             `).join("");
-            byId("effectList").innerHTML = scenario.effects.map((item) => `<div>${item}</div>`).join("");
-            renderSteps(0);
+            renderStage();
         }
 
-        function renderSteps(activeCount) {
+        function renderStage() {
+            const scenario = scenarios[currentScenario];
+            const stage = stages[currentStage];
+
+            byId("stageEyebrow").textContent = stage.eyebrow;
+            byId("scenarioHeadline").textContent = scenario.headline;
+            byId("scenarioQuestion").textContent = currentStage === 0 ? scenario.question : scenario.moment;
+            byId("visualEyebrow").textContent = stage.visualEyebrow;
+            byId("visualTitle").textContent = stage.visualTitle;
+            byId("visualStatus").textContent = stage.status;
+            byId("walkthroughStep").textContent = stage.step;
+            byId("walkthroughTitle").textContent = stage.visualTitle;
+            byId("walkthroughHint").textContent = getStageHint(scenario);
+            byId("runButton").textContent = stage.button;
+            byId("outputTitle").textContent = currentStage < 3 ? "What you can now see" : scenario.outputTitle;
+            byId("claimButton").disabled = currentStage < 3;
+            byId("claimCard").hidden = true;
+
+            byId("storyStepper").innerHTML = stages.map((item, index) => `
+                <button class="story-dot ${index <= currentStage ? "is-active" : ""}" data-stage="${index}" aria-label="${item.step}: ${item.status}">
+                    <span>${index + 1}</span>
+                    <strong>${item.status}</strong>
+                </button>
+            `).join("");
+            document.querySelectorAll(".story-dot").forEach((button) => {
+                button.addEventListener("click", () => {
+                    currentStage = Number(button.dataset.stage);
+                    renderStage();
+                });
+            });
+
+            renderIncidentMap(scenario);
+            renderSignalChart(scenario);
+            renderDecisionCard(scenario);
+            renderSteps(currentStage);
+            renderBrief(scenario);
+            renderEffects(scenario);
+            renderEvidenceLocks();
+        }
+
+        function getStageHint(scenario) {
+            if (currentStage === 0) return scenario.without[0];
+            if (currentStage === 1) return `${scenario.queries[0][0]} and ${scenario.queries[1][0]} are now connected to the same question.`;
+            if (currentStage === 2) return `${scenario.files.length} workspace artifacts are now attached to the investigation.`;
+            return "The claim CTA appears only after the user has seen enough value to want the workspace.";
+        }
+
+        function renderIncidentMap(scenario) {
+            if (currentStage === 0) {
+                byId("incidentMap").innerHTML = scenario.without.map((item, index) => `
+                    <div class="incident-node is-chaos">
+                        <span>Signal ${index + 1}</span>
+                        <strong>${item}</strong>
+                    </div>
+                `).join("");
+                return;
+            }
+            if (currentStage === 1) {
+                byId("incidentMap").innerHTML = scenario.queries.map(([label]) => `
+                    <div class="incident-node is-tidb">
+                        <span>TiDB query</span>
+                        <strong>${label}</strong>
+                    </div>
+                `).join("");
+                return;
+            }
+            if (currentStage === 2) {
+                byId("incidentMap").innerHTML = scenario.files.map(([path]) => `
+                    <div class="incident-node is-drive9">
+                        <span>drive9 artifact</span>
+                        <strong>${path}</strong>
+                    </div>
+                `).join("");
+                return;
+            }
+            byId("incidentMap").innerHTML = scenario.effects.map((item) => `
+                <div class="incident-node is-decision">
+                    <span>Now</span>
+                    <strong>${item}</strong>
+                </div>
+            `).join("");
+        }
+
+        function renderSignalChart(scenario) {
+            const widths = [82, 68, 54, 42];
+            byId("signalChart").innerHTML = scenario.metrics.map(([label, value, delta], index) => `
+                <div class="signal-row ${currentStage > 0 ? "is-lit" : ""}">
+                    <div>
+                        <span>${label}</span>
+                        <strong>${value}</strong>
+                    </div>
+                    <div class="signal-track">
+                        <i style="width: ${currentStage > 0 ? widths[index] : 24}%"></i>
+                    </div>
+                    <em>${delta}</em>
+                </div>
+            `).join("");
+        }
+
+        function renderDecisionCard(scenario) {
+            const labels = [
+                ["Current state", "There is no shared path through the incident yet."],
+                ["TiDB Cloud changed this", scenario.retrievals[0][1]],
+                ["drive9 changed this", scenario.files[scenario.files.length - 1][1]],
+                ["Your next move", scenario.recommendation]
+            ];
+            const [label, body] = labels[currentStage];
+            byId("decisionCard").innerHTML = `
+                <span>${label}</span>
+                <p>${body}</p>
+            `;
+        }
+
+        function renderSteps(activeStage) {
             const scenario = scenarios[currentScenario];
             document.querySelectorAll(".lab-step").forEach((step, index) => {
                 const stepData = scenario.steps[index];
-                step.classList.toggle("is-done", index < activeCount);
+                step.classList.toggle("is-done", index < activeStage);
                 step.querySelector("b").textContent = stepData[0];
-                step.querySelector("span").textContent = index < activeCount ? "Complete" : "Waiting";
+                step.querySelector("span").textContent = index < activeStage ? "Unlocked" : "Waiting";
                 step.querySelector("p").textContent = stepData[1];
             });
         }
 
-        async function runAnalysis() {
-            const scenario = scenarios[currentScenario];
-            const role = byId("roleInput").value;
-            const object = byId("objectInput").value.trim() || scenario.object;
-            const metric = byId("metricInput").value.trim() || scenario.metric;
-            byId("runButton").disabled = true;
-            byId("claimButton").disabled = true;
-            byId("briefOutput").textContent = "Step 1: TiDB Cloud is reading the live operating signals...";
-            for (let step = 1; step <= 3; step += 1) {
-                await new Promise((resolve) => setTimeout(resolve, 620));
-                renderSteps(step);
-                if (step === 2) {
-                    byId("briefOutput").textContent = "Step 2: drive9 is collecting the files, notes, tool traces, and generated artifacts...";
-                }
-            }
-            const timestamp = new Date().toISOString();
-            byId("briefOutput").textContent =
-`workspace: ${scenario.root}
-your_role: ${role}
-business_object: ${object}
-metric_you_care_about: ${metric}
-generated_at: ${timestamp}
+        function renderBrief(scenario) {
+            const stageKey = stages[currentStage].key;
+            if (currentStage === 0) {
+                byId("briefOutput").textContent =
+`scene: ${scenario.object}
+question: ${scenario.question}
 
-What you now know:
+Without the combined workflow:
+${scenario.without.map((item) => `- ${item}`).join("\n")}
+
+What the user feels:
+- I have signals, but no shared explanation.
+- I have pressure to act, but weak evidence.
+- I cannot hand this off cleanly yet.`;
+                return;
+            }
+            if (currentStage === 1) {
+                byId("briefOutput").textContent =
+`stage: ${stageKey}
+system: TiDB Cloud
+live_state:
+${scenario.retrievals.map(([kind, excerpt]) => `- ${kind}: ${excerpt}`).join("\n")}
+
+What changed:
+- The incident is no longer a pile of screenshots.
+- The key business object and metric are queryable.
+- The user can ask a sharper question.`;
+                return;
+            }
+            if (currentStage === 2) {
+                byId("briefOutput").textContent =
+`stage: ${stageKey}
+system: drive9
+workspace: ${scenario.root}
+evidence_attached:
+${scenario.files.map(([path]) => `- ${path}`).join("\n")}
+
+What changed:
+- The investigation is now durable.
+- Generated notes and raw evidence stay together.
+- Another teammate or agent can resume from here.`;
+                return;
+            }
+            byId("briefOutput").textContent =
+`stage: ${stageKey}
+workspace: ${scenario.root}
+
+What you can now say:
 ${scenario.effects.map((effect) => `- ${effect}`).join("\n")}
 
 Recommended next move:
 ${scenario.recommendation}`;
-            runComplete = true;
-            byId("claimButton").disabled = false;
-            byId("runButton").disabled = false;
+        }
+
+        function renderEffects(scenario) {
+            if (currentStage < 3) {
+                byId("effectList").innerHTML = `
+                    <div class="is-muted">The decision cards unlock after TiDB signals and drive9 evidence are both visible.</div>
+                `;
+                return;
+            }
+            byId("effectList").innerHTML = scenario.effects.map((item) => `<div>${item}</div>`).join("");
+        }
+
+        function renderEvidenceLocks() {
+            document.querySelectorAll(".lab-query").forEach((item) => item.classList.toggle("is-locked", currentStage < 1));
+            document.querySelectorAll(".lab-file").forEach((item) => item.classList.toggle("is-locked", currentStage < 2));
+            document.querySelectorAll(".lab-retrieval").forEach((item) => item.classList.toggle("is-locked", currentStage < 3));
+        }
+
+        function advanceWalkthrough() {
+            const scenario = scenarios[currentScenario];
+            if (currentStage >= stages.length - 1) {
+                currentStage = 0;
+            } else {
+                currentStage += 1;
+            }
+            byId("claimCard").hidden = true;
+            renderStage();
         }
 
         function claimWorkspace() {
-            if (!runComplete) return;
+            if (currentStage < 3) return;
             const scenario = scenarios[currentScenario];
             const claimId = `claim-${currentScenario}-${Date.now()}`;
             byId("claimCard").hidden = false;
             byId("claimCard").innerHTML = `
                 <span>${claimId}</span>
-                <strong>TiDB Cloud Starter handoff manifest</strong>
-                <p>Your scenario now has ${scenario.files.length} workspace files, ${scenario.queries.length} live signal queries, and ${scenario.retrievals.length} reasoning memories ready to seed into a customer-owned workspace.</p>
+                <strong>Now this can become the customer's own lab</strong>
+                <p>The user has already seen the value. This CTA would seed ${scenario.files.length} evidence artifacts, ${scenario.queries.length} live signal queries, and ${scenario.retrievals.length} reasoning memories into a customer-owned TiDB Cloud workspace.</p>
                 <code>${scenario.root}outputs/claims/${claimId}.json</code>
             `;
         }
@@ -521,7 +692,7 @@ ${scenario.recommendation}`;
                 renderScenario();
             });
         });
-        byId("runButton").addEventListener("click", runAnalysis);
+        byId("runButton").addEventListener("click", advanceWalkthrough);
         byId("claimButton").addEventListener("click", claimWorkspace);
         renderScenario();
     </script>
